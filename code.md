@@ -50,9 +50,25 @@ Rating Counter Output
 
 ## Code
 
-### `main.py`
+**Github repo:** [https://github.com/luciocanepa/cnds](https://github.com/luciocanepa/cnds)
 
-Main entry point that orchestrates the MapReduce jobs. Downloads a book dataset, extracts ratings, and runs both word counting and rating counting MapReduce jobs.
+```
+> eza --tree --level=1
+.
+├── __pycache__
+├── bus.txt
+├── code.html
+├── code.md
+├── code.pdf
+├── main.py
+├── pyproject.toml
+├── rating_counter.py
+├── ratings.txt
+├── uv.lock
+└── word_counter.py
+```
+
+### `main.py`
 
 ```python
 import kagglehub
@@ -114,8 +130,6 @@ if __name__ == "__main__":
 
 ### `word_counter.py`
 
-MapReduce job that counts word frequencies in text files. Splits text into words, strips punctuation, and aggregates counts.
-
 ```python
 from mrjob.job import MRJob
 import string
@@ -137,8 +151,6 @@ if __name__ == "__main__":
 ```
 
 ### `rating_counter.py`
-
-MapReduce job that counts rating frequencies from a file. Includes a combiner for optimization to reduce network traffic during the shuffle phase.
 
 ```python
 from mrjob.job import MRJob
